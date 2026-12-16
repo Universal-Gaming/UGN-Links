@@ -26,6 +26,8 @@ jobs:
         run: |
           mkdir -p _site/screenshots
           cp index.html icon.svg _site/
+          python -m pip install cairosvg
+          python -m cairosvg social-preview.svg -o _site/social-preview.png
           node <<'JS'
           const {chromium}=require('playwright');
           const fs=require('fs');
