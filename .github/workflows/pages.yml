@@ -26,8 +26,22 @@ jobs:
         run: |
           mkdir -p _site/screenshots
           cp index.html icon.svg _site/
-          python -m pip install cairosvg
-          python -m cairosvg social-preview.svg -o _site/social-preview.png
+          python -m pip install pillow
+          python <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          images=[Image.open(p).convert('RGB') for p in Path('.').glob('file_*.png')]
+          logo=min(images,key=lambda im:abs(im.width/im.height-1))
+          banner=max(images,key=lambda im:im.width/im.height)
+          assert abs(logo.width/logo.height-1)<0.1 and banner.width/banner.height>1.5
+          logo.save('_site/ugn-logo.png')
+          banner.save('_site/ugn-banner.png')
+          ImageOps.contain(logo,(64,64)).save('_site/favicon.png')
+          canvas=Image.new('RGB',(1200,630),'#050817')
+          preview=ImageOps.contain(banner,(1200,630))
+          canvas.paste(preview,((1200-preview.width)//2,(630-preview.height)//2))
+          canvas.save('_site/social-preview-v3.png')
+          PY
           node <<'JS'
           const {chromium}=require('playwright');
           const fs=require('fs');
