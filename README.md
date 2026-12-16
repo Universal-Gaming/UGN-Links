@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="icon.svg" width="100" alt="UGN Links">
+<img src="https://universal-gaming.github.io/UGN-Links/ugn-logo.png" width="100" alt="UGN Links">
+
+<img src="https://universal-gaming.github.io/UGN-Links/ugn-banner.png" width="900" alt="UGN Studios Server Hub">
 
 # UGN Links
 
