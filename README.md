@@ -8,7 +8,7 @@
 
 The official directory of Universal Gaming Network — games, software, communities and development projects.
 
-[Explore UGN Links](https://universal-gaming.github.io/UGN-Links/) · [Official Network](https://universalgaming.us/) · [Discord](https://discord.universalgaming.us/)
+[Explore UGN Links](https://universal-gaming.github.io/UGN-Links/) · [Official Network](https://universalgaming.us/) · [UGN Discord](https://discord.universalgaming.us/) · [UGN Studios Discord](https://discord.gg/h5YPnGNJCQ)
 
 [![Deploy UGN Links](https://github.com/Universal-Gaming/UGN-Links/actions/workflows/pages.yml/badge.svg)](https://github.com/Universal-Gaming/UGN-Links/actions/workflows/pages.yml)
 
