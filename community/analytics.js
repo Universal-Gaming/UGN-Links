@@ -1,7 +1,7 @@
 /* UGN public website analytics. No Google tag is loaded before opt-in. */
 (() => {
   'use strict';
-  const HOSTS = ['projects.universalgaming.us', 'ugncraft.universalgaming.us'];
+  const HOSTS = ['projects.universalgaming.us', 'ugncraft.universalgaming.us', 'launcher.universalgaming.us', 'blender.universalgaming.us', 'communities.universalgaming.us', 'extinction.universalgaming.us', 'engine.universalgaming.us'];
   if (location.protocol !== 'https:' || !HOSTS.includes(location.hostname)) return;
   const ID = 'G-EMLTD5YCER';
   const KEY = 'ugn_public_analytics_v1';
@@ -45,12 +45,17 @@
     if (u.protocol !== 'https:') return null;
     const host=u.hostname, path=u.pathname.toLowerCase();
     const invite = (host==='discord.gg' ? path.split('/')[1] : host==='discord.com' && path.startsWith('/invite/') ? path.split('/')[2] : '');
-    const invites = {newgfwxxe5:'ugn_gaming',h5ypngnjcq:'ugn_studios',udkywsyee:'fbnc'};
+    const invites = {newgfwxxe5:'ugn_gaming',h5ypngnjcq:'ugn_studios',udkywsyee:'fbnc',nqydzzquwm:'ugn_worlds',apxvuyhugh:'project_extinction'};
     if (host==='discord.universalgaming.us') return ['discord_join_click','ugn_gaming'];
     if (host==='studios-discord.universalgaming.us') return ['discord_join_click','ugn_studios'];
     if (invite) return ['discord_join_click',invites[invite] || (invite==='yndcvnudwy' || invite==='zytcjcrm5h' ? 'fbnc' : 'other')];
     if (host==='discord.com' && path==='/oauth2/authorize' && u.searchParams.get('client_id')==='1586280252575981580') return ['game_preview_click','ugn_craft_discord'];
     if (host==='craft.sdk.universalgaming.us' && (path==='/' || path==='/index.html')) return ['game_preview_click','ugn_craft_browser'];
+    const releases = {'ugn-launcher':'ugn_worlds','ugn-blender':'ugn_model_engine','ugn-engine':'ugn_engine','ugn-communities':'ugn_communities','project-extinction-':'project_extinction'};
+    if (host==='github.com' && path.startsWith('/universal-gaming/') && path.includes('/releases/download/')) {
+      const product = releases[path.split('/')[2]];
+      if (product) return ['project_download_click',product];
+    }
     if (host==='joinfbnc.com' && path==='/') return ['partner_website_click','fbnc'];
     if (host==='www.universalgaming.us' || host==='universalgaming.us') return ['main_website_click','ugn'];
     return null;
@@ -80,7 +85,7 @@
     pane.id='ugn-analytics-choice';
     pane.setAttribute('aria-label','Optional website analytics');
     pane.hidden=!!choice;
-    pane.innerHTML='<strong>Help us grow</strong><p>Allow optional Google Analytics to help us understand which pages and community buttons are useful. No advertising personalization. The existing visitor counter is separate. <a href="https://www.universalgaming.us/privacy">Privacy</a></p><div class="ugn-choice-buttons"><button type="button" data-choice="allow">Allow analytics</button><button type="button" data-choice="decline">No thanks</button></div>';
+    pane.innerHTML='<strong>Help us grow</strong><p>Allow optional Google Analytics to help us understand which pages and community buttons are useful. No advertising personalization. Any displayed visitor counter is separate. <a href="https://projects.universalgaming.us/community/analytics-privacy.html">Analytics privacy</a></p><div class="ugn-choice-buttons"><button type="button" data-choice="allow">Allow analytics</button><button type="button" data-choice="decline">No thanks</button></div>';
     document.body.append(pane);
     pane.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
       const value=button.dataset.choice;
