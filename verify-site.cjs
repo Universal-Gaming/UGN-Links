@@ -37,7 +37,7 @@ const craft=page.locator('#grid .project').filter({has:page.locator('strong',{ha
 const site=craft.locator('a[href="https://ugncraft.universalgaming.us/"]:not(.preview)');
 const source=craft.locator('a[href="https://github.com/Universal-Gaming/UGN-Craft"]');
 const releases=craft.locator('a[href="https://github.com/Universal-Gaming/UGN-Craft/releases"]');
-const play=craft.locator('a[href="https://craft.sdk.universalgaming.us/"]');
+const play=craft.locator('a[href="https://craft.sdk.universalgaming.us/"]:not(.preview)');
 const keys=await Promise.all([site,source,releases,play].map(a=>a.getAttribute('data-counter-key')));
 assert(keys.every(Boolean));assert.equal(new Set(keys).size,4,'Each project destination has an independent counter');
 await source.click();await releases.click();
