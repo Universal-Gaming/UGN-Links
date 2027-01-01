@@ -66,10 +66,10 @@
     const event = a && classify(a.href);
     if (event) window.gtag('event',event[0],{destination:event[1],transport_type:'beacon'});
     const brand = a && a.closest('.social-panel');
-    if (brand && a.matches('.social-link')) {
+    if (brand && (a.matches('.social-link') || a.dataset.socialPlatform)) {
       const platform = [...a.classList].find(c=>c.startsWith('brand-'))?.slice(6) || 'other';
       const platforms = {dc:'discord',yt:'youtube',tk:'tiktok',ig:'instagram',x:'x',tw:'twitch',fb:'facebook',fg:'facebook_group',sd:'discord_studios',gh:'github',kf:'ko_fi',pm:'planet_minecraft',cf:'curseforge'};
-      window.gtag('event','social_click',{brand:brand.classList.contains('fbnc-social')?'fbnc':'ugn',platform:platforms[platform]||'other',transport_type:'beacon'});
+      window.gtag('event','social_click',{brand:brand.classList.contains('fbnc-social')?'fbnc':'ugn',platform:a.dataset.socialPlatform||platforms[platform]||'other',transport_type:'beacon'});
     }
     if (a && a.closest('#grid')) {
       let dest;
