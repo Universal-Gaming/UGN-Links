@@ -45,7 +45,7 @@
     if (u.protocol !== 'https:') return null;
     const host=u.hostname, path=u.pathname.toLowerCase();
     const invite = (host==='discord.gg' ? path.split('/')[1] : host==='discord.com' && path.startsWith('/invite/') ? path.split('/')[2] : '');
-    const invites = {newgfwxxe5:'ugn_gaming',h5ypngnjcq:'ugn_studios',udkywsyee:'fbnc',nqydzzquwm:'ugn_worlds',apxvuyhugh:'project_extinction'};
+    const invites = {t5j7dqwhzg:'ugn_gaming',newgfwxxe5:'ugn_gaming',h5ypngnjcq:'ugn_studios',udkywsyee:'fbnc',nqydzzquwm:'ugn_worlds',apxvuyhugh:'project_extinction'};
     if (host==='discord.universalgaming.us') return ['discord_join_click','ugn_gaming'];
     if (host==='studios-discord.universalgaming.us') return ['discord_join_click','ugn_studios'];
     if (invite) return ['discord_join_click',invites[invite] || (invite==='yndcvnudwy' || invite==='zytcjcrm5h' ? 'fbnc' : 'other')];
@@ -65,6 +65,22 @@
     const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
     const event = a && classify(a.href);
     if (event) window.gtag('event',event[0],{destination:event[1],transport_type:'beacon'});
+    const brand = a && a.closest('.social-panel');
+    if (brand && a.matches('.social-link')) {
+      const platform = [...a.classList].find(c=>c.startsWith('brand-'))?.slice(6) || 'other';
+      const platforms = {dc:'discord',yt:'youtube',tk:'tiktok',ig:'instagram',x:'x',tw:'twitch',fb:'facebook',fg:'facebook_group',sd:'discord_studios',gh:'github',kf:'ko_fi',pm:'planet_minecraft',cf:'curseforge'};
+      window.gtag('event','social_click',{brand:brand.classList.contains('fbnc-social')?'fbnc':'ugn',platform:platforms[platform]||'other',transport_type:'beacon'});
+    }
+    if (a && a.closest('#grid')) {
+      let dest;
+      try { dest = new URL(a.href); } catch (_) {}
+      if (dest && dest.protocol==='https:' && dest.origin!==location.origin) {
+        window.gtag('event','project_link_click',{destination_host:dest.hostname,category:a.closest('article')?.dataset.cat?.toLowerCase()||'other',transport_type:'beacon'});
+      }
+    }
+    const btn=e.target instanceof Element?e.target.closest('button'):null;
+    if (btn && btn.dataset.analyticsCategory) window.gtag('event','project_category_select',{category:btn.dataset.analyticsCategory});
+    if (btn && btn.id==='orbit-explore') window.gtag('event','orbit_explore',{category:document.querySelector('#orbit-label')?.textContent.toLowerCase()||'other'});
   });
   function init() {
     const css=document.createElement('style');
