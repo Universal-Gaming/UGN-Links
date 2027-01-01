@@ -101,7 +101,7 @@
     pane.id='ugn-analytics-choice';
     pane.setAttribute('aria-label','Optional website analytics');
     pane.hidden=!!choice;
-    pane.innerHTML='<strong>Help us grow</strong><p>Allow optional Google Analytics to help us understand which pages and community buttons are useful. No advertising personalization. Any displayed visitor counter is separate. <a href="https://projects.universalgaming.us/community/analytics-privacy.html">Analytics privacy</a></p><div class="ugn-choice-buttons"><button type="button" data-choice="allow">Allow analytics</button><button type="button" data-choice="decline">No thanks</button></div>';
+    pane.innerHTML='<strong>Help us grow</strong><p>Allow optional Google Analytics to help us understand which pages and community buttons are useful. No advertising personalization. Displayed public visitor and aggregate click counters are separate. <a href="https://projects.universalgaming.us/community/analytics-privacy.html">Analytics privacy</a></p><div class="ugn-choice-buttons"><button type="button" data-choice="allow">Allow analytics</button><button type="button" data-choice="decline">No thanks</button></div>';
     document.body.append(pane);
     pane.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
       const value=button.dataset.choice;
