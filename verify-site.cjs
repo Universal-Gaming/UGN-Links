@@ -10,7 +10,7 @@ if(u.hostname==='www.googletagmanager.com')return r.fulfill({status:200,contentT
 if(u.hostname==='api.github.com')return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'[]'});
 return r.fulfill({status:200,body:''});});
 await page.goto(origin+'/',{waitUntil:'load'});await page.locator('#orbit-nodes button').first().waitFor();assert.equal(await page.locator('#orbit-nodes button').count(),6);
-assert.equal(await page.locator('#social-hub a.social-link').count(),21);assert.equal(await page.locator('#social-hub a[href*="mcuniversenetwork1649"], #social-hub a[href*="instagram.com/mcuniversenetwork"], #social-hub a[href="https://tiktok.com/@mcuniversenetwork"]').count(),0);
+assert.equal(await page.locator('#social-hub a.social-link').count(),22);assert.equal(await page.locator('#social-hub a[href*="mcuniversenetwork1649"], #social-hub a[href*="instagram.com/mcuniversenetwork"], #social-hub a[href="https://tiktok.com/@mcuniversenetwork"]').count(),0);
 assert.equal(await page.locator('#ugn-google-analytics').count(),0,'No GA before opt-in');
 await page.getByRole('button',{name:'No thanks',exact:true}).click();assert.equal(await page.locator('#ugn-google-analytics').count(),0,'Declined GA');
 assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' horizontal overflow');
@@ -22,7 +22,7 @@ await page.getByRole('button',{name:'Reset',exact:true}).click();await page.getB
 await page.locator('.ugn-social summary').click();assert(await page.locator('.ugn-social details').evaluate(e=>e.open));await page.locator('.ugn-social summary').click();
 await page.locator('#ugn-analytics-settings').click();await page.getByRole('button',{name:'Allow analytics',exact:true}).click();await page.waitForFunction(()=>window.__testTagLoaded===true);assert(await page.evaluate(()=>dataLayer.some(e=>e[0]==='event'&&e[1]==='page_view')));
 await page.evaluate(()=>window.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()}));
-await page.locator('.ugn-social .brand-yt').click();await page.locator('.fbnc-social .brand-ig').click();await page.locator('.fbnc-social .brand-dc').click();await page.locator('.fbnc-social [data-social-platform="discord"]').click();
+await page.locator('.ugn-social .brand-yt').click();await page.locator('.ugn-social .brand-ig').click();assert.equal(await page.locator('.ugn-social .brand-ig').getAttribute('href'),'https://www.instagram.com/ddalass');assert(await page.evaluate(()=>dataLayer.some(e=>e[1]==='social_click'&&e[2]?.brand==='ugn'&&e[2]?.platform==='instagram')));await page.locator('.fbnc-social .brand-ig').click();await page.locator('.fbnc-social .brand-dc').click();await page.locator('.fbnc-social [data-social-platform="discord"]').click();
 assert(await page.evaluate(()=>dataLayer.some(e=>e[1]==='social_click'&&e[2]?.brand==='ugn'&&e[2]?.platform==='youtube')));
 assert(await page.evaluate(()=>dataLayer.some(e=>e[1]==='social_click'&&e[2]?.brand==='fbnc'&&e[2]?.platform==='instagram')));assert(await page.evaluate(()=>dataLayer.filter(e=>e[1]==='social_click'&&e[2]?.brand==='fbnc'&&e[2]?.platform==='discord').length===2));
 assert(await page.evaluate(()=>dataLayer.some(e=>e[1]==='discord_join_click'&&e[2]?.destination==='fbnc')));
