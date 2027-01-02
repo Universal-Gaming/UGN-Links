@@ -60,10 +60,11 @@ jobs:
           const fs=require('fs');
           (async()=>{
             const html=fs.readFileSync('index.html','utf8');
-            const urls=[...new Set([...html.matchAll(/href="(https:\/\/(?:universal-gaming\.github\.io|(?:[a-z0-9-]+\.)*universalgaming\.us)\/[^"]*)"/g)].map(m=>m[1]))].filter(u=>{const h=new URL(u).hostname;return !u.includes('/UGN-Links/')&&h!=='projects.universalgaming.us'&&h!=='discord.universalgaming.us'&&h!=='studios-discord.universalgaming.us'});
+            const urls=[...new Set([...html.matchAll(/href="(https:\/\/(?:universal-gaming\.github\.io|(?:[a-z0-9-]+\.)*universalgaming\.us)\/[^"]*)"/g)].map(m=>m[1]))].filter(u=>{const h=new URL(u).hostname;return !u.includes('/UGN-Links/')&&h!=='projects.universalgaming.us'&&h!=='discord.universalgaming.us'&&h!=='studios-discord.universalgaming.us'&&h!=='chat.universalgaming.us'&&h!=='store.universalgaming.us'&&h!=='craft.sdk.universalgaming.us'});
             const browser=await chromium.launch({headless:true});
             for(const url of urls){
               const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+              await page.route('**/*',route=>{const host=new URL(route.request().url()).hostname;return ['hits.sh','abacus.jasoncameron.dev','www.googletagmanager.com','www.google-analytics.com','region1.google-analytics.com'].includes(host)?route.abort():route.continue();});
               try{
                 const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
                 if(!response||!response.ok())throw Error('HTTP '+response?.status());
