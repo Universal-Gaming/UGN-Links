@@ -25,7 +25,7 @@ jobs:
       - name: Prepare site assets
         run: |
           mkdir -p _site/screenshots
-          cp index.html icon.svg robots.txt sitemap.xml network-sitemap.xml flagship-sitemap.xml _site/
+          cp index.html icon.svg robots.txt sitemap.xml network-sitemap.xml flagship-sitemap.xml b3719f7716bd709fcad9f806c109d855.txt _site/
           cp -r community _site/community
           python -m pip install pillow
           python <<'PY'
